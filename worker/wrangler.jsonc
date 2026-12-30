@@ -1,0 +1,12 @@
+{
+  "name": "planner-notifications",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // the only page that may use this worker
+  "vars": { "SITE": "https://abdallahsay.github.io" },
+  // made by Cloudflare on the first deploy
+  "kv_namespaces": [{ "binding": "PLANNER" }],
+  // every minute, so prayer reminders arrive on time
+  "triggers": { "crons": ["* * * * *"] }
+}
