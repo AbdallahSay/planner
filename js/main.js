@@ -1,0 +1,7 @@
+// a picture that does not load leaves its plain tile, never a broken-image mark
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.style.visibility='hidden'},true);
+/* ---------- start ---------- */
+Store.load();ready=true;route();gload();wfresh();Sync.run();
+if(!Store.ok())say('This browser blocks saving for this page. What you write will be lost when you close it.','Got it',null,0);
+else navigator.storage?.persist?.().catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>2027 planner</title>
+<meta name="description" content="A personal planner for 2027: days, goals, habits, prayers, Quran and news.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#ffd21f">
+<link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="app.css">
+</head><body>
+<div id="scene" aria-hidden="true"></div>
+<header>
+ <span class="yr">2027</span>
+ <nav aria-label="Main">
+  <a href="#today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>Today</a>
+  <a href="#cal"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Plan</a>
+  <a href="#goals"><svg viewBox="0 0 24 24"><path d="M6 21V4h11l-2 4 2 4H6"/></svg>Goals</a>
+  <a href="#habits"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8 12 3 3 5-6"/></svg>Habits</a>
+  <a href="#dhikr"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.500 4 4.500v13c3 0 6 .5 8 2 2-1.500 5-2 8-2v-13c-3 0-6 .5-8 2zM12 6.500v13"/></svg>Dhikr</a>
+  <a href="#notes"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 11h6M9 15h6"/></svg>Notes</a>
+  <a href="#news"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg>News</a>
+  <a href="#settings" class="dsk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.200 2.200M16.200 16.200l2.200 2.200M18.400 5.600l-2.200 2.200M7.800 16.200l-2.200 2.200"/></svg>Settings</a></nav>
+ <div class="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="find" type="search" aria-label="Search" placeholder="Search" autocomplete="off"></div>
+ <button class="btn main" id="add" data-a="new"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add</button>
+</header>
+<main id="main"></main>
+<dialog id="dlg" aria-labelledby="dt"><form id="form">
+ <h2 id="dt"></h2>
+ <label>Title<input id="f-title" maxlength="200" dir="auto" autocomplete="off" required></label>
+ <fieldset class="seg" aria-label="Type"><label><input type="radio" name="kind" id="f-task" value="task">Task</label><label><input type="radio" name="kind" id="f-event" value="event">Event</label></fieldset>
+ <div class="f2"><label>Date<input id="f-d" type="date" min="2026-12-26" max="2028-01-07" required></label><label>Time (optional)<input id="f-time" type="time"></label></div>
+ <div class="f2"><label>Repeat<select id="f-rep"><option value="">Never</option><option value="day">Every day</option><option value="week">Every week</option><option value="month">Every month</option></select></label><label id="ul">Until (optional)<input id="f-until" type="date" min="2026-12-26" max="2028-01-07"></label></div>
+ <label>Details (optional)<textarea id="f-note" dir="auto" maxlength="4000"></textarea></label>
+ <div class="act"><button class="btn main" type="submit">Save</button><button class="btn" type="button" data-a="skip" id="skip">Delete this day only</button><button class="btn bad" type="button" data-a="delitem" id="delb">Delete</button><button class="btn" type="button" data-a="close">Cancel</button></div>
+</form></dialog>
+<dialog id="me" aria-labelledby="mt"><form method="dialog"><h2 id="mt">Make it yours</h2>
+ <label>Your name (optional)<input id="me-n" data-doc="prefs" data-k="prefs" data-f="name" maxlength="40" dir="auto" autocomplete="off"></label>
+ <label>Your word for 2027<input id="me-w" data-doc="prefs" data-k="prefs" data-f="word" maxlength="40" dir="auto" autocomplete="off" placeholder="For example: brave, calm, steady"></label>
+ <label>City for the weather<input id="me-c" data-doc="prefs" data-k="prefs" data-f="city" maxlength="60" dir="auto" autocomplete="off"></label>
+ <div class="act"><button class="btn main">Save</button></div></form></dialog>
+<dialog id="qr" dir="rtl" lang="ar" aria-labelledby="qh"><div><div class="qh"><h2 id="qh" tabindex="-1"></h2><button class="btn" data-a="qclose">إغلاق</button></div>
+ <div class="qj"><label>السورة<select id="qsu"></select></label><label>الصفحة<input id="qpg" type="number" inputmode="numeric" min="1" max="604"></label><label>القارئ<select id="qrec"></select></label></div>
+ <div class="ql"><button class="btn" id="qplay" data-a="qplay">اسمع الصفحة</button><button class="btn" id="qw" data-a="qset">خلّي وردي من هنا</button></div>
+ <div class="bar"><i id="qbar"></i></div><p id="qs" class="soft" role="status"></p><div id="qt"></div>
+ <div class="act"><button class="btn" id="qb" data-a="qgo" data-n="-1">السابقة</button><button class="btn" id="qg" data-a="qdone">احسبها دلوقتي</button><button class="btn main" id="qf" data-a="qgo" data-n="1">التالية</button></div></div></dialog>
+<dialog id="rev" aria-labelledby="rt"><form method="dialog"><h2 id="rt"></h2><p id="rs"></p>
+ <label>What went well?<textarea id="rv-g" data-k="review" data-f="good" maxlength="4000" dir="auto"></textarea></label>
+ <label>What will you leave behind?<textarea id="rv-l" data-k="review" data-f="leave" maxlength="4000" dir="auto"></textarea></label>
+ <label id="rnl"><span></span><input id="rv-n" data-k="month" data-f="focus" maxlength="120" dir="auto" autocomplete="off"></label>
+ <div class="act"><button class="btn main">Save look back</button></div></form></dialog>
+<div id="toast" role="status" hidden><span dir="auto"></span><button type="button" hidden></button></div>
+<section id="pl" dir="rtl" lang="ar" aria-label="المشغّل" hidden><button class="ic" id="plp" data-a="pltog"></button><div class="plx"><b id="plt"></b><span id="pls" role="status"></span><input id="plk" type="range" min="0" max="1000" value="0" aria-label="مكان التشغيل" hidden></div><button class="ic" id="plb" data-a="plprev" aria-label="اللي قبله"><svg viewBox="0 0 24 24"><path d="m9 6 7 6-7 6zM18 6v12"/></svg></button><button class="ic" id="plf" data-a="plnext" aria-label="اللي بعده"><svg viewBox="0 0 24 24"><path d="m15 6-7 6 7 6zM6 6v12"/></svg></button><button class="ic" data-a="plstop" aria-label="اقفل المشغّل"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></section>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+<script src="js/api.js"></script>
+<script src="js/worship.js"></script>
+<script src="js/main.js"></script>
+</body></html>
