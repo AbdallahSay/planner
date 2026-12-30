@@ -35,6 +35,12 @@ const US_RULES=`{
             "$x": { ".validate": false }
           }
         },
+        "relay": { ".write": "newData.exists() && root.child('pairs').child($r).child('claim').child('a').exists()", ".validate": "newData.isString() && newData.val().length < 600" },
+        "push": {
+          "$s": {
+            "$d": { ".write": "root.child('pairs').child($r).child('claim').child($s).exists()", ".validate": "$d.length === 16 && newData.isString() && newData.val().length < 4000" }
+          }
+        },
         "$x": { ".validate": false }
       }
     }
@@ -70,7 +76,7 @@ const Us=(()=>{
  const poke=()=>{clearTimeout(want);want=setTimeout(()=>tell(),1200)};
  /* did the other person end it? */
  async function gone(){const n=run;try{const x=await req('claim');if(n!==run||x)return;const w=who();forget();render();say(`${w} ended the connection.`,null,null,0)}catch{}}
- function forget(){stop();c=null;key=null;room='';Store.setKey('us','');Store.setKey('usRead','');M.clear();Object.assign(st,{net:'',him:null,read:{},err:''});claimB=false;badge()}
+ function forget(){Push.off().catch(()=>{});stop();c=null;key=null;room='';Store.setKey('us','');Store.setKey('usRead','');M.clear();Object.assign(st,{net:'',him:null,read:{},err:''});claimB=false;badge()}
  function stop(){run++;srcs.forEach(s=>s.close());srcs=[];clearInterval(beat);last=''}
  async function start(){if(!c||!crypto.subtle)return;stop();const n=run;[room,key]=await keys(c.s);if(n!==run)return;seenLive=false;
   st.net='load';watch('claim','',n,async(p,d,all)=>{claimB=!!all?.b;if(claimB){tell();}paint()});
@@ -92,9 +98,9 @@ const Us=(()=>{
  /* messages */
  const myRead=()=>{const a=Store.key('usRead'),b=st.read[c?.r]||'';return a>b?a:b};
  const list=()=>[...M].sort((a,b)=>a[0]<b[0]?-1:1),unread=()=>c?list().filter(([k,m])=>m.f!==c.r&&k>myRead()).length:0;
- function seen(){if(!c||document.hidden||S.v!=='us'||S.find)return;if($('toast').lastElementChild.textContent==='Reply')$('toast').hidden=true;const k=list().filter(([,m])=>m.s==='ok'&&m.f!==c.r).at(-1)?.[0];if(!k||k<=myRead())return;Store.setKey('usRead',k);clearTimeout(readT);const n=run;readT=setTimeout(()=>n===run&&req('read/'+c.r,k).catch(()=>{}),400)}
+ function seen(){if(!c||document.hidden||S.v!=='us'||S.find)return;if($('toast').lastElementChild.textContent==='Reply')$('toast').hidden=true;Push.clear();const k=list().filter(([,m])=>m.s==='ok'&&m.f!==c.r).at(-1)?.[0];if(!k||k<=myRead())return;Store.setKey('usRead',k);clearTimeout(readT);const n=run;readT=setTimeout(()=>n===run&&req('read/'+c.r,k).catch(()=>{}),400)}
  async function post(k){const m=M.get(k),n=run;m.s='wait';paint();
-  try{await req('msg/'+k,{f:c.r,c:await lock({x:m.x},`${c.r}|msg|${k}`),t:{'.sv':'timestamp'}});if(n===run&&M.get(k).s!=='ok')M.set(k,{...m,s:'ok'})}
+  try{await req('msg/'+k,{f:c.r,c:await lock({x:m.x},`${c.r}|msg|${k}`),t:{'.sv':'timestamp'}});if(n===run&&M.get(k).s!=='ok')M.set(k,{...m,s:'ok'});if(n===run)Push.send(m.x,k)}
   catch{if(n!==run||M.get(k)?.s==='ok')return;/* an earlier try may have arrived after all */let there=null;try{there=await req('msg/'+k)}catch{}if(n!==run)return;M.set(k,{...m,s:there?'ok':'bad'})}
   paint()}
  function send(x){x=x.trim().slice(0,2000);if(!x||!c)return;const last=list().at(-1)?.[0]||'';let t=now().toString(36).padStart(9,'0');if(t<=last.slice(0,9))t=(parseInt(last.slice(0,9),36)+1).toString(36).padStart(9,'0');const k=t+hex(rnd(6));M.set(k,{f:c.r,x,t:now(),s:'wait'});post(k)}
@@ -113,7 +119,7 @@ const Us=(()=>{
   else{if(x.b)throw{msg:'Someone already used this invite. If it was not you, ask for a new one.'};await req('',id,{url:url('claim/b',o.d,r)})}
   save({db:o.d,s:o.s,r:o.r,id,n:name})}
  function save(o){stop();M.clear();c=o;Store.setKey('us',JSON.stringify(o));if(o.n&&!D.get('prefs')?.name)setP({name:o.n});st.him=null;st.read={};start()}
- async function end(){await req('',undefined,{url:`${c.db}/pairs/${room}.json`,method:'DELETE'});forget()}
+ async function end(){await Push.off().catch(()=>{});await req('',undefined,{url:`${c.db}/pairs/${room}.json`,method:'DELETE'});forget()}
  /* showing */
  const who=()=>st.him?.n||'Your partner';
  const here=()=>!!st.him?.on&&now()-st.him.t<12e4;
@@ -133,7 +139,7 @@ const Us=(()=>{
  addEventListener('pagehide',()=>c&&tell(false));addEventListener('pageshow',e=>{if(e.persisted&&c){last='';start()}});
  addEventListener('online',()=>c&&start());
  addEventListener('storage',e=>{if(e.key==='p27key/us')location.reload()});
- return{on:()=>c,start,paint,poke,send,post,make,join,end,forget,parse,link,who,line,here,badge,joined:()=>claimB,mode,me:myName,id:()=>c.id}})();
+ return{on:()=>c,start,paint,poke,send,post,make,join,end,forget,parse,link,who,line,here,badge,joined:()=>claimB,mode,me:myName,id:()=>c.id,other,req,lock,open,run:()=>run,ready:()=>!!key}})();
 
 let uj=null,um={mode:-1,msg:'',busy:false,db:'',end:false,more:false};
 const uface=()=>`<span class="usd ${Us.here()?'on':''}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20z"/></svg></span>`;
@@ -143,7 +149,7 @@ const uname=()=>`<label>Your name<input id="us-n" maxlength="40" dir="auto" auto
 const uerr=()=>`<p id="us-e" role="status" ${um.msg?'':'hidden'}>${esc(um.msg)}</p>`;
 V.us=()=>{setTimeout(()=>Us.paint(),0);const c=Us.on();um.mode=c?Us.mode():-1;const top='<div class="top" style="--m:var(--joy)"><h1>Together</h1></div>';
  if(uj&&!c)return `${top}<section class="card usf"><h2>${uj.i?'Use Together on this device too':uj.n?`<bdi>${esc(uj.n)}</bdi> wants to plan next to you`:'Join your partner'}</h2>${uwhat}<form id="ujf">${uname()}${uerr()}<div class="act"><button class="btn main" ${um.busy?'disabled':''}>${um.busy?'Joining…':'Join'}</button><button class="btn" type="button" data-a="usno">Not now</button></div></form></section>`;
- if(!c)return `${top}<div class="setg"><section class="card usf"><h2>Plan next to someone you love</h2>${uwhat}<p>Got an invite link? Open it on this device and you are in.</p></section>
+ if(!c)return `${top}<div class="setg"><section class="card usf"><h2>Plan next to someone you love</h2>${uwhat}<form id="ulf"><label>Got an invite link? Paste it here<input id="us-l" autocomplete="off" autocapitalize="none" spellcheck="false"></label><div class="act"><button class="btn">Open the invite</button></div></form></section>
   <section class="card usf"><h2>Start and invite</h2><p>One of you does this once. Messages need a place to wait, so make a free Firebase database that belongs to you.</p>
   <ol><li>Open <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase</a> and create a project.</li><li>Open Realtime Database, choose Create Database, then locked mode.</li><li>In its Rules tab, replace everything with these rules and publish.<br><button class="btn" data-a="usrules">Copy the rules</button></li><li>In its Data tab, copy the database address and paste it here.</li></ol>
   <form id="umf"><label>Database address<input id="us-db" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://….firebasedatabase.app" value="${esc(um.db)}"></label>${uname()}${uerr()}<div class="act"><button class="btn main" ${um.busy?'disabled':''}>${um.busy?'Creating…':'Create the invite'}</button></div></form></section></div>`;
@@ -152,7 +158,7 @@ V.us=()=>{setTimeout(()=>Us.paint(),0);const c=Us.on();um.mode=c?Us.mode():-1;co
   ${um.end?`<p><b>Disconnect and delete every message, for both of you?</b> This cannot be undone.</p><div class="act"><button class="btn bad" data-a="usend2" ${um.busy?'disabled':''}>${um.busy?'Deleting…':'Disconnect and delete messages'}</button>${um.msg?'<button class="btn bad" data-a="usdrop">Only leave on this device</button>':''}<button class="btn" data-a="uskeep">Stay connected</button></div>`:''}</section>`;
  if(!Us.joined())return `${top}<div class="setg"><section class="card usf"><h2>${um.mode?'Send your invite':'Connecting…'}</h2>${um.mode?`<p>Send this link to your partner only. The first person who opens it and joins takes the place, then it stops working.</p><div class="act"><button class="btn main" data-a="usinv">${navigator.share?'Send the invite':'Copy the invite link'}</button></div><p class="soft">This page changes by itself when they join.</p>`:'<p>If this takes long, check your connection.</p>'}</section>${more}</div>`;
  return `${top}<div class="usg"><section class="card usc"><div class="ush">${uface()}<div><h2 class="usw" dir="auto">${esc(Us.who())}</h2><p class="usl" role="status">${esc(Us.line())}</p></div></div><p id="usnet" role="status" hidden>No connection right now. Trying again…</p><ul id="uslog" tabindex="0" aria-label="Messages"></ul>
-  <form id="usf"><textarea id="usin" rows="1" maxlength="2000" dir="auto" aria-label="Message" placeholder="Write a message"></textarea><button class="btn main">Send</button></form></section>${more}</div>`};
+  <form id="usf"><textarea id="usin" rows="1" maxlength="2000" dir="auto" aria-label="Message" placeholder="Write a message"></textarea><button class="btn main">Send</button></form></section><div class="usr">${Push.card()}${more}</div></div>`};
 const ucopy=async(t,m)=>{try{await navigator.clipboard.writeText(t);say(m,null,null,5000)}catch{prompt('Copy this:',t)}};
 Object.assign(A,{
  usrules:()=>ucopy(US_RULES,'Rules copied.'),usno(){uj=null;um.msg='';render()},
@@ -161,8 +167,9 @@ Object.assign(A,{
  usagain:t=>Us.post(t.id),usend(){um.end=true;um.msg='';render()},uskeep(){um.end=false;um.msg='';render()},
  async usend2(){um.busy=true;um.msg='';render();try{await Us.end();um.end=false;say('Disconnected. The messages are deleted.')}catch(e){um.msg=e.msg||'That did not work. Try again.'}um.busy=false;render()},
  usdrop(){Us.forget();um.end=false;um.msg='';render();say('This device left. The messages are still in the database.')}});
-main.addEventListener('submit',async e=>{const id=e.target.id;if(!['usf','umf','ujf'].includes(id))return;e.preventDefault();e.stopImmediatePropagation();
+main.addEventListener('submit',async e=>{const id=e.target.id;if(!['usf','umf','ujf','ulf'].includes(id))return;e.preventDefault();e.stopImmediatePropagation();
  if(id==='usf'){const t=$('usin');Us.send(t.value);t.value='';t.focus();return}
+ if(id==='ulf'){const m=$('us-l').value.match(/#join=([\w-]+)/);uj=m&&Us.parse(m[1]);um.msg='';document.activeElement?.blur();uj?render():say('This invite link is not complete. Copy all of it and paste it again.');return}
  if(um.busy)return;const n=$('us-n').value.trim();if(id==='umf')um.db=$('us-db').value;document.activeElement?.blur();
  if(!n){um.msg='Add your name, so they know it is you.';render();$('us-n').focus();return}setP({name:n});um.busy=true;um.msg='';render();
  try{id==='umf'?await Us.make(um.db,n):await Us.join(uj,n);uj=null}catch(x){um.msg=x.msg||'That did not work. Try again.'}um.busy=false;render()},true);

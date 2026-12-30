@@ -306,7 +306,7 @@ const V={
   return `<div class="top"><h1>Search results</h1></div><div class="card">${r.length?r.slice(0,100).map(x=>`<button class="row" ${x[3]}><span>${x[1]}</span><span dir="auto">${esc(String(x[2]).slice(0,240))}</span></button>`).join(''):`<p>Nothing matches “${esc(S.find)}”.</p>`}${r.length>100?'<p>Showing the first 100. Type more to narrow it down.</p>':''}</div>`}
 };
 function render(){index();const a=document.activeElement,k=main.contains(a)&&a.id?{id:a.id,v:a.value,s:a.selectionStart,e:a.selectionEnd}:null;
- const keep={};main.querySelectorAll('[data-q],[data-gs],#vtop,#g-new,#h-new,#gv-a,#gv-n,#s-gh,#s-repo,#s-gc,#s-yt,#us-db,#us-n,#usin').forEach(e=>e.value&&(keep[e.id]=e.value));const gq=$('g-q')?.value;
+ const keep={};main.querySelectorAll('[data-q],[data-gs],#vtop,#g-new,#h-new,#gv-a,#gv-n,#s-gh,#s-repo,#s-gc,#s-yt,#us-db,#us-n,#usin,#us-l,#pu-r').forEach(e=>e.value&&(keep[e.id]=e.value));const gq=$('g-q')?.value;
  setSky();main.innerHTML=(S.find?V.find:V[S.v])();dirty=false;const full=S.v==='today'&&!S.find;$('scene').className=full?'full':'';$('scene').innerHTML=scene(full?flight():null);
  tick();const sun=$('rise');if(sun){sun.getBoundingClientRect();sun.style.transform=sun.dataset.t}
  for(const i in keep)if($(i))$(i).value=keep[i];if(gq&&$('g-q'))$('g-q').value=gq;
