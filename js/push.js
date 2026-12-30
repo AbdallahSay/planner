@@ -58,5 +58,5 @@ const Push=(()=>{const E=new TextEncoder,LOCAL=location.hostname==='localhost',c
   return `<section class="card usf"><h2>Notifications</h2>${h}</section>`}
  Object.assign(A,{puon:()=>act('on',on),puoff:()=>act('off',off),putest:()=>act('test',test),puask(){st.ask=true;st.msg='';render()},puback(){st.ask=false;st.msg='';render()}});
  main.addEventListener('submit',e=>{if(e.target.id!=='puf')return;e.preventDefault();e.stopImmediatePropagation();const v=$('pu-r').value;document.activeElement?.blur();act('relay',async()=>{await saveRelay(v);st.ask=false})},true);
- navigator.serviceWorker?.addEventListener('message',e=>{if(/^open-(us|dhikr)$/.test(e.data))show(e.data.slice(5))});
+ navigator.serviceWorker?.addEventListener('message',e=>{if(/^open-(us|dhikr)$/.test(e.data))show(e.data.slice(5));if(e.data?.adhan){show('dhikr');Adhan.open(e.data.adhan,e.data.at)}});
  return{send,off,clear,card,check,seal,vapid,allow,device,release,dev,ask,saved,keepRelay,can,ios,DEPLOY,lock:async(s,o)=>u8(await seal(s,JSON.stringify(o)))}})();

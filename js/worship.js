@@ -15,7 +15,7 @@ function bar(){const x=Pl.L[Pl.i],b=$('pl');document.body.classList.toggle('hasp
  $('plt').textContent=x.t;$('pls').textContent=Pl.err||(Pl.wait?'بيحمّل…':x.s||'');$('plp').innerHTML=Pl.on?PI.pause:PI.play;$('plp').setAttribute('aria-label',Pl.on?'إيقاف مؤقت':'تشغيل');$('plf').disabled=Pl.i>=Pl.L.length-1&&!Pl.more;$('plb').disabled=!Pl.i;$('plk').hidden=!(au.duration>40&&isFinite(au.duration));mark();pbtn()}
 const pbtn=()=>{const b=$('qplay');if(b){const on=Pl.on&&!!Pl.L[Pl.i]?.ay;b.innerHTML=(on?PI.pause:PI.play)+(on?'وقّف التلاوة':'اسمع الصفحة')}};
 function pstart(){const x=Pl.L[Pl.i],run=++Pl.run;if(!x)return;au.pause();Pl.on=true;Pl.err='';Pl.wait=true;bar();
- au.src=Off.src(x.u);au.play().catch(e=>{if(run!==Pl.run)return;if(e.name==='NotAllowedError'){Pl.on=false;Pl.wait=false;bar()}});
+ au.src=Off.src(x.u);au.play().catch(e=>{if(run!==Pl.run)return;if(e.name==='NotAllowedError'){Pl.on=false;Pl.wait=false;if(x.ad)Pl.err='دوس تشغيل عشان تسمع الأذان.';bar()}});
  if('mediaSession' in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:x.t,artist:x.s||''})}catch{}}
 const play=(L,i=0,more=null)=>{Pl.L=L;Pl.i=i;Pl.more=more;Pl.bad=0;pstart()};
 const pstop=()=>{Pl.run++;au.pause();au.removeAttribute('src');Pl.L=[];Pl.on=false;Pl.wait=false;Pl.more=null;Pl.err='';bar()};

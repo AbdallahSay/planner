@@ -1,8 +1,8 @@
 /* Keeps the planner opening without internet, and shows message notifications while it is closed.
    planner-N: the site's own files. The Quran text, fonts and dhikr recordings come from the kept copy first; the rest from the web first, or the kept copy when the web is slow or gone.
    voice-1: recitations the owner downloaded (js/offline.js). voice-own: the dhikr recordings. */
-const C='planner-4',F=['./','index.html','app.css','fonts.css','js/store.js','js/app.js','js/worship.js','js/api.js','js/offline.js','js/together.js','js/push.js','js/pray.js','js/main.js','faith.json','quran.json','manifest.webmanifest','icon.svg','icon-180.png','icon-192.png','icon-512.png','badge.png'];
-const AUD=[66,67,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,93,94,95,96,98,104,105,111,216,240,241];
+const C='planner-5',F=['./','index.html','app.css','fonts.css','js/store.js','js/app.js','js/worship.js','js/api.js','js/offline.js','js/together.js','js/push.js','js/pray.js','js/adhan.js','js/main.js','faith.json','quran.json','manifest.webmanifest','icon.svg','icon-180.png','icon-192.png','icon-512.png','badge.png'];
+const AUD=[66,67,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,93,94,95,96,98,104,105,111,216,240,241,'adhan','adhan-fajr'];
 const fresh=u=>new Request(u,{cache:'reload'});
 addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(C);await c.addAll(F.map(fresh));const css=await(await c.match('fonts.css')).text();await c.addAll([...new Set([...css.matchAll(/url\((fonts\/[^)]+)\)/g)].map(m=>m[1]))]);await skipWaiting()})()));
 addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('planner-')&&k!==C)await caches.delete(k);await clients.claim()})()));
@@ -25,13 +25,17 @@ addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method==='G
   try{return await Promise.race([net,slow])}catch(x){const h=await old();if(h)return h;throw x}})())});
 /* messages */
 const PN={f:'الفجر',z:'الظهر',a:'العصر',m:'المغرب',i:'العشاء'};
-function prayer(d){const n=+d.n||0,k=d.p,w='صلاة '+(k==='z'&&new Date().getDay()===5?'الجمعة':PN[k]),t=k==='x'?'تنبيهات الصلاة شغّالة':n?`فاضل ${n} ${n<11?'دقايق':'دقيقة'} على ${w}`:'حان وقت '+w,h=new Date();
+async function prayer(d){const n=+d.n||0,now=Date.now(),h=new Date();let k=d.p;
+ // a note for the prayer's own time: the planner left the table of times
+ if(k==='t'){k='';try{const L=await(await(await caches.open('data-1')).match('pray-times')).json(),m=now/6e4;for(const[at,x]of L)if(m>=at-2&&m-at<25)k=x}catch{}}
+ const w='صلاة '+(k==='z'&&h.getDay()===5?'الجمعة':PN[k]),t=k==='x'?'تنبيهات الصلاة شغّالة':!k?'حان وقت الصلاة':n?`فاضل ${n} ${n<11?'دقايق':'دقيقة'} على ${w}`:'حان وقت '+w;
+ const seen=(await clients.matchAll({type:'window'})).some(c=>c.visibilityState==='visible'),snd=d.s&&PN[k]&&!seen;
  // one note for each prayer of the day, even if it arrives twice
- return registration.showNotification(t,{body:k==='x'?'كده هيوصلك تنبيه كل صلاة.':'',tag:k==='x'?'pray-x':`pray-${k}-${h.getMonth()+1}-${h.getDate()}`,icon:'icon-192.png',badge:'badge.png',dir:'rtl',lang:'ar',data:'dhikr'})}
+ return registration.showNotification(t,{body:k==='x'?'كده هيوصلك تنبيه كل صلاة.':snd?'دوس هنا عشان تسمع الأذان.':'',tag:k==='x'?'pray-x':`pray-${k||'t'}-${h.getMonth()+1}-${h.getDate()}${n?'-soon':''}`,icon:'icon-192.png',badge:'badge.png',dir:'rtl',lang:'ar',data:snd?{adhan:k,at:now}:'dhikr'})}
 addEventListener('message',e=>{if(e.data?.pray&&PN[e.data.pray.p])e.waitUntil(prayer(e.data.pray))});
 addEventListener('push',e=>e.waitUntil((async()=>{let d={};try{d=e.data.json()}catch{}
- if(d.p==='x'||PN[d.p])return prayer(d);
+ if(d.p==='x'||d.p==='t'||PN[d.p])return prayer(d);
  // Apple needs a notification every time; elsewhere an open planner already shows the message
  if(!d.test&&/Chrome|Firefox/.test(navigator.userAgent)&&(await clients.matchAll({type:'window'})).some(c=>c.visibilityState==='visible'))return;
  await registration.showNotification(String(d.t||'2027 planner'),{body:String(d.x||'You have a new message.'),tag:String(d.k||'us'),icon:'icon-192.png',badge:'badge.png',dir:'auto'})})()));
-addEventListener('notificationclick',e=>{e.notification.close();const v=e.notification.data==='dhikr'?'dhikr':'us';e.waitUntil((async()=>{const w=(await clients.matchAll({type:'window',includeUncontrolled:true})).find(c=>c.url.startsWith(registration.scope));if(w){await w.focus();w.postMessage('open-'+v)}else await clients.openWindow('./#'+v)})())});
+addEventListener('notificationclick',e=>{e.notification.close();const d=e.notification.data,ad=d?.adhan?d:null,v=ad||d==='dhikr'?'dhikr':'us';e.waitUntil((async()=>{const w=(await clients.matchAll({type:'window',includeUncontrolled:true})).find(c=>c.url.startsWith(registration.scope));if(w){await w.focus();w.postMessage(ad||'open-'+v)}else await clients.openWindow('./#'+(ad?`adhan-${ad.adhan}-${Math.floor(ad.at/6e4)}`:v))})())});

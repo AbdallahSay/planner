@@ -19,6 +19,12 @@ Message notifications and prayer reminders reach a closed planner with standard 
 
 On iPhone and iPad this works only after adding the planner to the Home Screen. If your site has another address, change `SITE` in `worker/wrangler.jsonc`.
 
+## The adhan
+
+The adhan plays by itself at prayer time while the planner is open. Browsers do not let a closed site play its own sound, so a reminder arrives with the phone's notification sound, and pressing it opens the planner and starts the adhan.
+
+`audio/adhan.mp3` and `audio/adhan-fajr.mp3` are recited by Mishary Rashid Alafasy and come from [AlAdhan / Islamic Network](https://aladhan.com/download-adhans), through [OpenAthan](https://github.com/OpenAthan-Project/athan-audio/blob/HEAD/CREDITS.md), under the provider's [permission](https://community.islamic.network/d/255-permission-to-bundle-an-adhan-audio-file-in-our-android-app-nurafiq) for free apps without ads or purchases. Copyright stays with its holders. The other muezzins are played from [Kiwifu/adhan-mp3](https://github.com/Kiwifu/adhan-mp3) and are not copied here.
+
 ## Without internet
 
 After the first visit the planner opens offline, with the whole Quran text, the adhkar and their recordings. Recitations are large, so each surah is downloaded only when you ask, from the mushaf or a reciter's page. Files stay in the browser of that device. News, films, scores and weather show the last copy they had.
