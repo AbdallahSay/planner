@@ -6,6 +6,10 @@ A personal planner for 2027 that runs as a plain static site. There is no server
 
 Everything you write stays in your browser. Settings has a backup file, and an optional sync through a **private** GitHub repository of yours. Nothing you write goes into this repository.
 
+## Together
+
+Two people can plan next to each other. Each planner stays on its own device. The only things shared are which section is open right now, and messages. Both are encrypted in the browser with a key that travels only in the invite link, after the `#`, so neither GitHub nor Firebase can read them. The security rules for the database are in `js/together.js` (`US_RULES`), and the Together page copies them for you.
+
 ## Where the information comes from
 
 | Part | Source |
@@ -22,6 +26,7 @@ Everything you write stays in your browser. Settings has a backup file, and an o
 | Videos | YouTube channel feeds |
 | Films | Cinemeta |
 | Calendar | Google Calendar, with your own client ID |
+| Together | A Firebase Realtime Database that belongs to the two of you |
 
 `.github/workflows/site.yml` publishes the site, and every half hour it refreshes `feeds.json`, for the sources a browser may not read directly.
 
