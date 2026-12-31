@@ -300,3 +300,4 @@ body.hasp main{padding-bottom:130px}body.hasp #toast{bottom:110px}
 .py .adck{display:flex;align-items:center;gap:10px;min-height:44px}.py .adck input{width:24px;height:24px;flex:none}.adp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}.py details{display:block}.py summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;text-decoration:underline;text-underline-offset:4px}.py details ol,.py details p{margin:8px 0 0}
 .rd:has(.zpl){grid-template-rows:auto auto 1fr auto auto}.zpl{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.zpl .btn{flex:1 1 200px;justify-content:center}.zpl label{flex:1 1 200px;display:flex;align-items:center;gap:10px;margin:0}.zpl select{flex:1;min-width:0}.tgr{display:flex;gap:8px;align-items:center;margin-top:10px}.tgr .tog{margin:0;flex:1;min-width:0;width:auto}.tgr .ic{flex:none;width:52px;height:52px;padding:0}
 .plx b{line-height:1.7}
+.zpl p{flex:1 1 200px;margin:0}

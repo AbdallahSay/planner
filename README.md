@@ -29,6 +29,8 @@ The adhan plays by itself at prayer time while the planner is open. Browsers do 
 
 The morning and evening adhkar play from start to end, recited by Muhammad Jibril, Mishary Alafasy, Faris Abbad or Salman Al-Otaibi. The recordings are played from [archive.org](https://archive.org/details/adkar-Morning-Evening) and are not copied here. The one you play is then kept on your device, about 10 MB for a full recording.
 
+The sleep adhkar are recited by [Maher Al-Muaiqly](https://archive.org/details/Moath_a4_hotmail_20131010_2225), [Saad Al-Ghamdi](https://archive.org/details/soso_376) or Mishary Alafasy, in the same way. The adhkar after prayer play from `audio/`, then the verses by the reciter chosen in the mushaf.
+
 ## Without internet
 
 After the first visit the planner opens offline, with the whole Quran text, the adhkar and their recordings. Recitations are large, so each surah is downloaded only when you ask, from the mushaf or a reciter's page. Files stay in the browser of that device. News, films, scores and weather show the last copy they had.
