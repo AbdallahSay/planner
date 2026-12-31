@@ -13,7 +13,7 @@ const mark=()=>{const x=Pl.L[Pl.i];document.querySelectorAll('#qt .a.now').forEa
 function bar(){const x=Pl.L[Pl.i],b=$('pl');document.body.classList.toggle('hasp',!!x);if(!x){b.hidden=true;mark();return pbtn()}
  b.hidden=false;const home=$('qr').open?$('qr'):document.body;if(b.parentNode!==home)home.append(b);
  $('plt').textContent=x.t;$('pls').textContent=Pl.err||(Pl.wait?'بيحمّل…':x.s||'');$('plp').innerHTML=Pl.on?PI.pause:PI.play;$('plp').setAttribute('aria-label',Pl.on?'إيقاف مؤقت':'تشغيل');$('plf').disabled=Pl.i>=Pl.L.length-1&&!Pl.more;$('plb').disabled=!Pl.i;$('plk').hidden=!(au.duration>40&&isFinite(au.duration));mark();pbtn()}
-const pbtn=()=>{const b=$('qplay');if(b){const on=Pl.on&&!!Pl.L[Pl.i]?.ay;b.innerHTML=(on?PI.pause:PI.play)+(on?'وقّف التلاوة':'اسمع الصفحة')}};
+const pbtn=()=>{Azk.paint();const b=$('qplay');if(b){const on=Pl.on&&!!Pl.L[Pl.i]?.ay;b.innerHTML=(on?PI.pause:PI.play)+(on?'وقّف التلاوة':'اسمع الصفحة')}};
 function pstart(){const x=Pl.L[Pl.i],run=++Pl.run;if(!x)return;au.pause();Pl.on=true;Pl.err='';Pl.wait=true;bar();
  au.src=Off.src(x.u);au.play().catch(e=>{if(run!==Pl.run)return;if(e.name==='NotAllowedError'){Pl.on=false;Pl.wait=false;if(x.ad)Pl.err='دوس تشغيل عشان تسمع الأذان.';bar()}});
  if('mediaSession' in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:x.t,artist:x.s||''})}catch{}}
@@ -21,7 +21,7 @@ const play=(L,i=0,more=null)=>{Pl.L=L;Pl.i=i;Pl.more=more;Pl.bad=0;pstart()};
 const pstop=()=>{Pl.run++;au.pause();au.removeAttribute('src');Pl.L=[];Pl.on=false;Pl.wait=false;Pl.more=null;Pl.err='';bar()};
 async function pnxt(){if(Pl.i<Pl.L.length-1){Pl.i++;return pstart()}if(Pl.more){const m=Pl.more,run=Pl.run;const r=await m().catch(()=>null);if(run!==Pl.run)return;if(r?.length){Pl.L=r;Pl.i=0;return pstart()}}pstop()}
 const ptog=()=>{const x=Pl.L[Pl.i];if(!x)return;if(Pl.err)return pstart();if(Pl.on){Pl.on=false;au.pause()}else{Pl.on=true;au.play().catch(()=>{Pl.on=false;bar()})}bar()};
-au.onended=()=>{Pl.bad=0;pnxt()};au.onplaying=()=>{Pl.wait=false;Pl.bad=0;bar()};au.onwaiting=()=>{if(!Pl.wait){Pl.wait=true;bar()}};au.onloadedmetadata=()=>bar();
+au.onended=()=>{const x=Pl.L[Pl.i];Pl.bad=0;pnxt();x?.end?.()};au.onplaying=()=>{Pl.wait=false;Pl.bad=0;bar()};au.onwaiting=()=>{if(!Pl.wait){Pl.wait=true;bar()}};au.onloadedmetadata=()=>bar();
 au.onpause=()=>{if(Pl.on&&!au.ended&&au.src&&!Pl.wait){Pl.on=false;bar()}};au.onplay=()=>{if(!Pl.on&&Pl.L.length){Pl.on=true;bar()}};
 au.onerror=()=>{if(!au.getAttribute('src')||!Pl.L.length)return;Pl.on=false;Pl.wait=false;Pl.err=navigator.onLine?'التسجيل ده ما اشتغلش. جرّب تاني أو اختار غيره.':'مفيش إنترنت، والتلاوة دي مش متنزّلة على الجهاز.';bar()};
 au.ontimeupdate=()=>{const k=$('plk');if(!k.hidden&&!k.matches(':active')&&au.duration)k.value=au.currentTime/au.duration*1000};

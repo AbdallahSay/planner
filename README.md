@@ -25,6 +25,10 @@ The adhan plays by itself at prayer time while the planner is open. Browsers do 
 
 `audio/adhan.mp3` and `audio/adhan-fajr.mp3` are recited by Mishary Rashid Alafasy and come from [AlAdhan / Islamic Network](https://aladhan.com/download-adhans), through [OpenAthan](https://github.com/OpenAthan-Project/athan-audio/blob/HEAD/CREDITS.md), under the provider's [permission](https://community.islamic.network/d/255-permission-to-bundle-an-adhan-audio-file-in-our-android-app-nurafiq) for free apps without ads or purchases. Copyright stays with its holders. The other muezzins are played from [Kiwifu/adhan-mp3](https://github.com/Kiwifu/adhan-mp3) and are not copied here.
 
+## The adhkar aloud
+
+The morning and evening adhkar play from start to end, recited by Muhammad Jibril, Mishary Alafasy, Faris Abbad or Salman Al-Otaibi. The recordings are played from [archive.org](https://archive.org/details/adkar-Morning-Evening) and are not copied here. The one you play is then kept on your device, about 10 MB for a full recording.
+
 ## Without internet
 
 After the first visit the planner opens offline, with the whole Quran text, the adhkar and their recordings. Recitations are large, so each surah is downloaded only when you ask, from the mushaf or a reciter's page. Files stay in the browser of that device. News, films, scores and weather show the last copy they had.

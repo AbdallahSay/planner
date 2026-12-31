@@ -1,7 +1,7 @@
 /* Keeps the planner opening without internet, and shows message notifications while it is closed.
    planner-N: the site's own files. The Quran text, fonts and dhikr recordings come from the kept copy first; the rest from the web first, or the kept copy when the web is slow or gone.
    voice-1: recitations the owner downloaded (js/offline.js). voice-own: the dhikr recordings. */
-const C='planner-5',F=['./','index.html','app.css','fonts.css','js/store.js','js/app.js','js/worship.js','js/api.js','js/offline.js','js/together.js','js/push.js','js/pray.js','js/adhan.js','js/main.js','faith.json','quran.json','manifest.webmanifest','icon.svg','icon-180.png','icon-192.png','icon-512.png','badge.png'];
+const C='planner-6',F=['./','index.html','app.css','fonts.css','js/store.js','js/app.js','js/worship.js','js/api.js','js/offline.js','js/together.js','js/push.js','js/pray.js','js/adhan.js','js/azkar.js','js/main.js','faith.json','quran.json','manifest.webmanifest','icon.svg','icon-180.png','icon-192.png','icon-512.png','badge.png'];
 const AUD=[66,67,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,93,94,95,96,98,104,105,111,216,240,241,'adhan','adhan-fajr'];
 const fresh=u=>new Request(u,{cache:'reload'});
 addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(C);await c.addAll(F.map(fresh));const css=await(await c.match('fonts.css')).text();await c.addAll([...new Set([...css.matchAll(/url\((fonts\/[^)]+)\)/g)].map(m=>m[1]))]);await skipWaiting()})()));
